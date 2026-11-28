@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Become a TakTak Agent</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root{--pink:#ff3d8f;--violet:#8a2be2;--ink:#2a1640;--card:#fbe9ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;
+    background:linear-gradient(180deg,#ff3fd0 0%,#ff6a7a 22%,#f6a93a 42%,#8a7ad8 62%,#a8eefc 80%,#ff4f8b 100%)}
+  .wrap{max-width:440px;margin:0 auto;padding:0 0 40px}
+  .top{display:block;width:100%;height:auto}
+  .invite{margin:-24px 16px 0;position:relative;border-radius:18px 18px 8px 8px;padding:18px 18px 26px;color:#fff;
+    background:linear-gradient(180deg,#c56cff,#9a3df0);box-shadow:0 10px 24px rgba(80,0,120,.35),inset 0 2px 0 rgba(255,255,255,.35)}
+  .invite b{font-size:22px;line-height:1.25;font-weight:700;display:block}
+  .slot{height:10px;margin:0 22px;border-radius:0 0 8px 8px;background:#7a2bd6;box-shadow:inset 0 3px 4px rgba(0,0,0,.35)}
+  .card{margin:-4px 34px 0;background:var(--card);border-radius:0 0 18px 18px;padding:22px 18px 26px;box-shadow:0 14px 30px rgba(60,0,90,.25)}
+  label{display:block;font-weight:700;font-size:15px;margin:14px 0 8px}
+  label i{color:#e0245e;font-style:normal}
+  .in{display:flex;align-items:center;background:#fff;border:2px solid #6b4bd6;border-radius:10px;height:46px;overflow:hidden}
+  .in input{flex:1;border:0;outline:0;padding:0 14px;font-size:15px;background:transparent;color:var(--ink);min-width:0}
+  .in .cc{padding:0 4px 0 12px;font-weight:700;border-right:1px solid #e6dcff;height:100%;display:flex;align-items:center}
+  .get{border:0;margin:5px;height:34px;padding:0 16px;border-radius:8px;font-weight:800;font-size:15px;color:#fff;cursor:pointer;
+    background:linear-gradient(90deg,#b28cff,#8f63f2)}
+  .get:disabled{opacity:.55}
+  .note{font-size:13px;color:#5b4a73;margin:14px 0 0;line-height:1.45}
+  .submit{display:block;width:100%;margin:22px 0 0;height:52px;border:0;border-radius:26px;font-size:19px;font-weight:800;color:#fff;cursor:pointer;
+    background:linear-gradient(90deg,#ff3d8f,#ff8a3d);box-shadow:0 8px 18px rgba(255,61,143,.4),inset 0 2px 0 rgba(255,255,255,.35)}
+  .submit:disabled{opacity:.6}
+  .msg{margin:12px 0 0;font-size:14px;font-weight:600;min-height:20px}
+  .msg.ok{color:#0a8a4a}.msg.bad{color:#c0143c}
+  .guide{display:block;width:100%;height:auto;margin-top:26px}
+  .done{text-align:center;padding:28px 10px}
+  .done h2{margin:6px 0}
+  .owl{width:84px;height:84px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="top" src="top.webp" alt="Taktakchat — Apply to become an Agent">
+  <div class="invite"><b id="inv">You are invited<br>to be a TakTak agent</b></div>
+  <div class="slot"></div>
+  <div class="card" id="card">
+    <form id="f" autocomplete="off">
+      <label><i>*</i>TakTak ID:</label>
+      <div class="in"><input id="tid" inputmode="numeric" placeholder="User ID" maxlength="12"></div>
+      <label><i>*</i>My agency name:</label>
+      <div class="in"><input id="name" placeholder="Agency Name" maxlength="30"></div>
+      <label><i>*</i>My agency WhatsApp:</label>
+      <div class="in"><span class="cc">+91 ▾</span><input id="wa" inputmode="tel" placeholder="Agency WhatsApp" maxlength="15"></div>
+      <label><i>*</i>TakTak Verification Code</label>
+      <div class="in"><input id="code" inputmode="numeric" placeholder="Verification code" maxlength="6"><button type="button" class="get" id="get">Get</button></div>
+      <p class="note">The code arrives in your TakTak app → Messages → TakTak. TakTak official will contact your WhatsApp number for support.</p>
+      <button class="submit" id="sub" type="submit">Submit</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+  <img class="guide" src="guide.webp" alt="How to get the TakTak verification code: 1 tap Get, 2 open the TakTak app, 3 open Messages → TakTak">
+</div>
+<script>
+(function () {
+  var API = 'https://api.taktakchat.com/api/v1/agency-apply/';
+  var ref = (new URLSearchParams(location.search).get('ref') || '').trim();
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = function (t, ok) { var m = $('msg'); m.textContent = t || ''; m.className = 'msg ' + (ok ? 'ok' : 'bad'); };
+  var unwrap = function (j) { while (j && j.data !== undefined && (j.success !== undefined || j.timestamp)) j = j.data; return j; };
+  var err = function (j, fb) { var e = j && (j.error && j.error.message || j.message); return Array.isArray(e) ? e[0] : (e || fb); };
+  function call(path, body) {
+    return fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {})
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(err(j, 'Something went wrong')); return unwrap(j); }); });
+  }
+  if (ref) call('invite/' + encodeURIComponent(ref)).then(function (d) {
+    $('inv').innerHTML = '';
+    $('inv').appendChild(document.createTextNode(d.agencyName + (d.ownerTaktakId ? ' [ID:' + d.ownerTaktakId + ']' : '')));
+    $('inv').appendChild(document.createElement('br'));
+    $('inv').appendChild(document.createTextNode('invite you to be agent'));
+  }).catch(function () { /* keep generic text */ });
+
+  var timer = null;
+  $('get').onclick = function () {
+    var id = $('tid').value.trim();
+    if (!id) return msg('Enter your TakTak ID first');
+    var b = $('get'); b.disabled = true; msg('');
+    call('code', { taktakId: id }).then(function () {
+      msg('Code sent — open TakTak app → Messages → TakTak', true);
+      var s = 60; b.textContent = s + 's';
+      timer = setInterval(function () { s--; b.textContent = s > 0 ? s + 's' : 'Get'; if (s <= 0) { clearInterval(timer); b.disabled = false; } }, 1000);
+    }).catch(function (e) { msg(e.message); b.disabled = false; });
+  };
+
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var body = { taktakId: $('tid').value.trim(), name: $('name').value.trim(), whatsapp: '+91' + $('wa').value.replace(/\D/g, ''), code: $('code').value.trim(), ref: ref };
+    if (!body.taktakId || !body.name || body.whatsapp.length < 11 || body.code.length !== 6) return msg('Please fill every field (code has 6 digits)');
+    var b = $('sub'); b.disabled = true; msg('');
+    call('submit', body).then(function (d) {
+      $('card').innerHTML = '<div class="done"><img class="owl" src="/img/owl.png" alt=""><h2>Agency created 🎉</h2><p>"' + d.agencyName.replace(/[<>&"]/g, '') + '" is ready.<br>Open the TakTak app → Me → My Agency.</p></div>';
+    }).catch(function (e) { msg(e.message); b.disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>
