@@ -44,5 +44,38 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async></script>
+
+<script id="tk-updater">
+(function () {
+  var BUILD = '20261129100556';
+  function check() {
+    fetch('build.txt?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (t) { if (t && t.trim() !== BUILD) show(); })
+      .catch(function () {});
+  }
+  function show() {
+    if (document.getElementById('tk-upd')) return;
+    var d = document.createElement('div');
+    d.id = 'tk-upd';
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483647;' +
+      'background:linear-gradient(90deg,#8a2be2,#c2185b);color:#fff;border-radius:16px;padding:12px 14px;display:flex;' +
+      'align-items:center;gap:10px;font:600 15px -apple-system,system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45)';
+    d.innerHTML = '<span style="flex:1">नया अपडेट आया है 🎉</span>' +
+      '<button style="background:#fff;color:#8a2be2;border:0;border-radius:12px;padding:9px 16px;font:700 15px -apple-system,system-ui,sans-serif">अपडेट करें</button>';
+    d.querySelector('button').onclick = update;
+    document.body.appendChild(d);
+  }
+  function update() {
+    this.textContent = '...';
+    var files = ['./', 'index.html', 'flutter_bootstrap.js', 'main.dart.js', 'manifest.json'];
+    Promise.all(files.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); }))
+      .then(function () { location.replace(location.pathname + '?u=' + Date.now() + location.hash); });
+  }
+  setTimeout(check, 5000);
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+})();
+</script>
 </body>
 </html>
