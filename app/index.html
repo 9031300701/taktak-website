@@ -12,6 +12,63 @@
   }
 })();
 </script>
+<script id="tk-debug">
+(function () {
+  var q = location.search;
+  try {
+    if (/[?&]debug=1/.test(q)) localStorage.setItem('tkdebug', '1');
+    if (/[?&]debug=0/.test(q)) localStorage.removeItem('tkdebug');
+    if (localStorage.getItem('tkdebug') !== '1') return;
+  } catch (e) { return; }
+  var buf = [], MAX = 400;
+  function push(kind, args) {
+    var s = Array.prototype.map.call(args, function (a) {
+      try { return typeof a === 'string' ? a : (a && a.stack) ? a.stack : JSON.stringify(a); } catch (e) { return String(a); }
+    }).join(' ');
+    s = s.replace(/(eyJ[\w-]{8})[\w.-]+/g, '$1…'); // hide tokens
+    buf.push((kind === 'error' ? '❌ ' : kind === 'warn' ? '⚠️ ' : '') + new Date().toTimeString().slice(0, 8) + ' ' + s);
+    if (buf.length > MAX) buf.shift();
+  }
+  ['log', 'info', 'warn', 'error', 'debug'].forEach(function (k) {
+    var o = console[k];
+    console[k] = function () { push(k, arguments); return o && o.apply(console, arguments); };
+  });
+  window.addEventListener('error', function (e) { push('error', [e.message + ' @' + (e.filename || '') + ':' + (e.lineno || '')]); });
+  window.addEventListener('unhandledrejection', function (e) { push('error', ['unhandled: ' + (e.reason && (e.reason.stack || e.reason))]); });
+  function ui() {
+    var b = document.createElement('div');
+    b.textContent = '🐞';
+    b.style.cssText = 'position:fixed;left:8px;top:45%;z-index:2147483646;width:40px;height:40px;border-radius:20px;background:rgba(0,0,0,.6);' +
+      'color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center';
+    var p = document.createElement('div');
+    p.style.cssText = 'position:fixed;inset:8% 6px 6px 6px;z-index:2147483646;background:rgba(0,0,0,.92);color:#0f0;font:10px/1.35 monospace;' +
+      'white-space:pre-wrap;word-break:break-all;overflow:auto;padding:8px;border-radius:10px;display:none';
+    var all = false;
+    function render() {
+      var re = /gift|svga|error|exception|❌|⚠️|socket|fail/i;
+      var lines = all ? buf : buf.filter(function (l) { return re.test(l); });
+      p.innerHTML = '<div style="position:sticky;top:0;background:#222;padding:6px;display:flex;gap:8px;color:#fff;font:13px sans-serif">' +
+        '<span id="tkd-f" style="flex:1">' + (all ? 'सारी लाइनें' : 'सिर्फ़ gift/error') + ' (' + lines.length + ') — बदलने के लिए टैप</span>' +
+        '<span id="tkd-x">✕ बंद</span></div>';
+      var pre = document.createElement('div');
+      pre.textContent = lines.slice(-200).join('\n');
+      p.appendChild(pre);
+      p.querySelector('#tkd-f').onclick = function () { all = !all; render(); };
+      p.querySelector('#tkd-x').onclick = function () { p.style.display = 'none'; };
+      p.scrollTop = p.scrollHeight;
+    }
+    ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click'].forEach(function (t) {
+      p.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+      b.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+    b.onclick = function () { if (p.style.display === 'none') { render(); p.style.display = 'block'; } else p.style.display = 'none'; };
+    document.body.appendChild(p);
+    document.body.appendChild(b);
+  }
+  if (document.body) ui(); else document.addEventListener('DOMContentLoaded', ui);
+})();
+</script>
+
   <!--
     If you are serving your web app in a path other than the root, change the
     href value below to reflect the base path you are serving from.
@@ -56,9 +113,10 @@
   -->
   <script src="flutter_bootstrap.js" async></script>
 
+
 <script id="tk-updater">
 (function () {
-  var BUILD = '20261129102432';
+  var BUILD = '20261129110122';
   function check() {
     fetch('build.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : null; })
