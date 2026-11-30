@@ -23,6 +23,60 @@
 <p>If you can no longer use the app, email us from any address and include your <b>Taktak ID</b> (shown on your profile) and the phone number or Google email you used to sign in. We may ask you to confirm that you own the account.</p>
 <p><a class="mailbtn" href="mailto:chat.taktak@gmail.com?subject=Delete%20my%20Taktak%20account&body=Taktak%20ID%3A%20%0ASign-in%20phone%20or%20Google%20email%3A%20%0AReason%20(optional)%3A%20">✉ Email a deletion request</a><br><span style="font-size:13px">chat.taktak@gmail.com</span></p>
 <p>We complete web requests within <b>7 days</b> of confirming your identity.</p>
+<h3 style="margin-top:18px">Or request deletion here</h3>
+<form id="del1" novalidate style="margin:6px 0 4px">
+<label for="df-id">Taktak ID</label><input id="df-id" name="taktakId" inputmode="numeric" maxlength="12" required placeholder="e.g. 0014">
+<label for="df-phone">Contact phone number (with country code)</label><input id="df-phone" name="phone" type="tel" inputmode="tel" maxlength="20" required placeholder="+91 98765 43210" autocomplete="tel">
+<small style="display:block;margin:-10px 0 12px;opacity:.75">Used only for this request, so our support team can contact you.</small>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button class="btn" type="submit" style="border:0;cursor:pointer">Send code to my app</button>
+</form>
+<form id="del2" novalidate hidden style="margin:6px 0 4px">
+<label for="df-code">6-digit code</label><input id="df-code" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required placeholder="123456">
+<button class="btn" type="submit" style="border:0;cursor:pointer">Confirm deletion</button>
+<button type="button" id="df-back" style="border:0;background:none;color:#7c3aed;font-weight:700;cursor:pointer;margin-left:8px">Use a different ID</button>
+</form>
+<p id="df-msg" role="status" style="margin-top:10px;font-weight:600"></p>
+<script>
+(function(){
+var BASE="https://api.taktakchat.com/api/v1/public/deletion-request",MAIL="chat.taktak@gmail.com";
+var f1=document.getElementById("del1"),f2=document.getElementById("del2"),m=document.getElementById("df-msg"),ctx={};
+function say(t,ok){m.textContent=t;m.style.color=ok?"#15803d":"#be123c"}
+function fallback(t){say(t+" You can also email your request to "+MAIL+".",false)}
+function post(path,body){
+ var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort()},12000);
+ return fetch(BASE+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl&&ctl.signal})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){clearTimeout(t);return{s:r.status,j:j,code:(j&&(j.code||(j.error&&j.error.code)))||""}})},function(e){clearTimeout(t);throw e});
+}
+f1.addEventListener("submit",function(e){
+ e.preventDefault();var id=f1.taktakId.value.trim(),ph=f1.phone.value.replace(/[\s()-]/g,"");
+ if(!/^\d{1,12}$/.test(id))return say("Please enter your numeric Taktak ID (shown on your profile).",false);
+ if(!/^\+\d{7,15}$/.test(ph))return say("Please enter your contact phone number with country code, e.g. +91 98765 43210.",false);
+ var b=f1.querySelector("button");b.disabled=true;say("Sending…",true);
+ post("/start",{taktakId:id,contactPhone:ph,website:f1.website.value}).then(function(x){
+  if(x.s>=200&&x.s<300){ctx={taktakId:id};f1.hidden=true;f2.hidden=false;f2.code.focus();
+   say("If this ID exists, we sent a code to the Taktak app (check your inbox/notifications). Enter it below.",true);return}
+  if(x.s===429||x.code==="TOO_MANY_REQUESTS")return fallback("Too many requests right now. Please try again later.");
+  if(x.code==="BAD_ID")return say("Please enter a valid numeric Taktak ID (shown on your profile).",false);
+  if(x.code==="BAD_PHONE")return say("Please enter your contact phone number with country code, e.g. +91 98765 43210.",false);
+  fallback("We couldn't send the code.");
+ }).catch(function(){fallback("We couldn't reach our server.")}).then(function(){b.disabled=false});
+});
+f2.addEventListener("submit",function(e){
+ e.preventDefault();var c=f2.code.value.trim();
+ if(!/^\d{6}$/.test(c))return say("Please enter the 6-digit code from the app.",false);
+ var b=f2.querySelector("button[type=submit]");b.disabled=true;say("Checking…",true);
+ post("/confirm",{taktakId:ctx.taktakId,otp:c}).then(function(x){
+  if(x.s>=200&&x.s<300){f2.hidden=true;say("Confirmed. Your account will be deleted as described above.",true);return}
+  if(x.s===429||x.code==="TOO_MANY_REQUESTS")return fallback("Too many attempts. Please try again later.");
+  if(x.s===400||x.s===401||x.s===410||/CODE/.test(x.code))return say("Code is wrong or expired. Try again.",false);
+  fallback("We couldn't confirm right now.");
+ }).catch(function(){fallback("We couldn't reach our server.")}).then(function(){b.disabled=false});
+});
+document.getElementById("df-back").addEventListener("click",function(){f2.hidden=true;f1.hidden=false;f2.reset();say("",true)});
+})();
+</script>
+
 
 <h2>What is deleted</h2>
 <table>
