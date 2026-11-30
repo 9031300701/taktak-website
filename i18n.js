@@ -18,6 +18,7 @@ const T={
  h1:{en:'New <span class="hl">friends</span>,<br>real <span class="pk">talks.</span>',hi:'नए <span class="hl">दोस्त</span>,<br>असली <span class="pk">बातें।</span>',ja:'新しい<span class="hl">友だち</span>、<br>本当の<span class="pk">会話。</span>'},
  "hero.p":{en:"Join party rooms, chat, play games and connect with people you like – all with your voice.",hi:"पार्टी रूम में बैठिए, बात कीजिए, गेम खेलिए और अपनी पसंद के लोगों से जुड़िए – सब कुछ आवाज़ से।",ja:"パーティールームに参加して、話して、ゲームで遊んで、気の合う仲間とつながろう — すべて声で。"},
  "store.gp":{en:"GET IT ON",hi:"GET IT ON",ja:"で入手"},
+ "store.soon":{en:"COMING SOON ON",hi:"जल्द आ रहा है",ja:"近日公開"},
  "store.apk":{en:"Direct download",hi:"सीधे डाउनलोड",ja:"直接ダウンロード"},
  "chip.free":{en:"🆓 Totally free",hi:"🆓 बिल्कुल फ्री",ja:"🆓 完全無料"},
  "chip.safe":{en:"🔒 Safe & 18+",hi:"🔒 सुरक्षित और 18+",ja:"🔒 安心・18歳以上"},
@@ -70,7 +71,7 @@ const T={
  "fo.del":{en:"Delete Account",hi:"अकाउंट डिलीट",ja:"アカウント削除"},
  "fo.about":{en:"About Taktak",hi:"Taktak के बारे में",ja:"Taktakについて"},
  "fo.contact":{en:"Contact Us",hi:"संपर्क करें",ja:"お問い合わせ"},
- "fo.copy":{en:'© 2026 Taktak. All rights reserved. <span class="ja">全著作権所有</span> • 18+ users only • support@taktakchat.com',hi:'© 2026 Taktak. सर्वाधिकार सुरक्षित। <span class="ja">全著作権所有</span> • सिर्फ़ 18+ यूज़र्स के लिए • support@taktakchat.com',ja:"© 2026 Taktak. 全著作権所有 • 18歳以上限定 • support@taktakchat.com"}
+ "fo.copy":{en:'© 2026 Taktak. All rights reserved. <span class="ja">全著作権所有</span> • 18+ users only • chat.taktak@gmail.com',hi:'© 2026 Taktak. सर्वाधिकार सुरक्षित। <span class="ja">全著作権所有</span> • सिर्फ़ 18+ यूज़र्स के लिए • chat.taktak@gmail.com',ja:"© 2026 Taktak. 全著作権所有 • 18歳以上限定 • chat.taktak@gmail.com"}
 };
 const LANGS={en:"EN",hi:"हिंदी",ja:"日本語"};
 function pick(){return"en"}
