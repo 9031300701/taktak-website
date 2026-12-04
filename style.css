@@ -590,3 +590,10 @@ html[data-lang="en"] .hero h1{font-family:"Baloo 2","Poppins",sans-serif}
 .f-popular{margin-top:14px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px}
 .f-popular a{margin:0;opacity:.85}
 .f-names{font-size:12px;opacity:.55;margin-top:6px}
+.host-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.btn-agency{background:transparent;color:#fff!important;border:2px solid #ffd84d;box-shadow:none}
+.btn.btn-agency:hover{background:#ffd84d;color:#14062b!important}
+.host-note{font-size:13px;opacity:.75;margin-top:10px!important}
+nav .links a,nav .links .btn,.lang-toggle{white-space:nowrap}
+@media(max-width:1180px){nav .links a.on{display:none}nav .links a{padding:7px 10px}}
+@media(max-width:1020px){nav .links a[href="about.html"]{display:none}}
