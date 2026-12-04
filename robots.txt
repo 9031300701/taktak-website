@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_svga_test/
+Disallow: /svgatest/
+Sitemap: https://taktakchat.com/sitemap.xml

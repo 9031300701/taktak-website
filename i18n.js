@@ -1,8 +1,8 @@
 /* Taktak website translations: en (default), hi, ja */
 (function(){
 const T={
- title:{en:"Taktak – Voice Party & New Friends",hi:"Taktak – वॉइस पार्टी और नए दोस्त",ja:"Taktak – ボイスパーティーで新しい友だち"},
- desc:{en:"Taktak – make new friends in voice party rooms, send gifts and earn as a host. A safe 18+ social app.",hi:"Taktak – वॉइस पार्टी रूम में नए दोस्त बनाइए, गिफ्ट भेजिए और होस्ट बनकर कमाइए। 18+ सुरक्षित सोशल ऐप।",ja:"Taktak – ボイスパーティールームで新しい友だちを作り、ギフトを贈り、ホストとして稼ごう。安心の18歳以上向けソーシャルアプリ。"},
+ title:{en:"Taktak Chat – Voice Party Rooms, Make New Friends",hi:"Taktak – वॉइस पार्टी और नए दोस्त",ja:"Taktak – ボイスパーティーで新しい友だち"},
+ desc:{en:"Taktak Chat is a voice party app: join live voice rooms, make new friends, send gifts and earn as a host. Free on Android. Safe 18+ community.",hi:"Taktak – वॉइस पार्टी रूम में नए दोस्त बनाइए, गिफ्ट भेजिए और होस्ट बनकर कमाइए। 18+ सुरक्षित सोशल ऐप।",ja:"Taktak – ボイスパーティールームで新しい友だちを作り、ギフトを贈り、ホストとして稼ごう。安心の18歳以上向けソーシャルアプリ。"},
  "nav.home":{en:"Home",hi:"होम",ja:"ホーム"},
  "nav.preview":{en:"Preview",hi:"झलक",ja:"プレビュー"},
  "nav.features":{en:"Features",hi:"फीचर",ja:"機能"},
