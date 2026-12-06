@@ -21,7 +21,7 @@
 
 <h2>Option 2: Request deletion without the app</h2>
 <p>If you can no longer use the app, email us from any address and include your <b>Taktak ID</b> (shown on your profile) and the phone number or Google email you used to sign in. We may ask you to confirm that you own the account.</p>
-<p><a class="mailbtn" href="mailto:chat.taktak@gmail.com?subject=Delete%20my%20Taktak%20account&body=Taktak%20ID%3A%20%0ASign-in%20phone%20or%20Google%20email%3A%20%0AReason%20(optional)%3A%20">✉ Email a deletion request</a><br><span style="font-size:13px">chat.taktak@gmail.com</span></p>
+<p><a class="mailbtn" href="mailto:support@taktakchat.com?subject=Delete%20my%20Taktak%20account&body=Taktak%20ID%3A%20%0ASign-in%20phone%20or%20Google%20email%3A%20%0AReason%20(optional)%3A%20">✉ Email a deletion request</a><br><span style="font-size:13px">support@taktakchat.com</span></p>
 <p>We complete web requests within <b>7 days</b> of confirming your identity.</p>
 <h3 style="margin-top:18px">Or request deletion here</h3>
 <form id="del1" novalidate style="margin:6px 0 4px">
@@ -39,7 +39,7 @@
 <p id="df-msg" role="status" style="margin-top:10px;font-weight:600"></p>
 <script>
 (function(){
-var BASE="https://api.taktakchat.com/api/v1/public/deletion-request",MAIL="chat.taktak@gmail.com";
+var BASE="https://api.taktakchat.com/api/v1/public/deletion-request",MAIL="support@taktakchat.com";
 var f1=document.getElementById("del1"),f2=document.getElementById("del2"),m=document.getElementById("df-msg"),ctx={};
 function say(t,ok){m.textContent=t;m.style.color=ok?"#15803d":"#be123c"}
 function fallback(t){say(t+" You can also email your request to "+MAIL+".",false)}
@@ -102,5 +102,5 @@ document.getElementById("df-back").addEventListener("click",function(){f2.hidden
 <li>Hosts: withdraw any eligible diamonds first.</li>
 </ul>
 
-<p>Questions? See our <a href="privacy.html">Privacy Policy</a> or email <a href="mailto:chat.taktak@gmail.com">chat.taktak@gmail.com</a>.</p>
+<p>Questions? See our <a href="privacy.html">Privacy Policy</a> or email <a href="mailto:support@taktakchat.com">support@taktakchat.com</a>.</p>
 </div></body></html>
