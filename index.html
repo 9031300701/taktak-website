@@ -198,6 +198,6 @@ document.querySelectorAll(".fx-card,.reel figure,.btn,.store").forEach(el=>{
 </script>
 <script>
 /* Google Play: set PLAY_LIVE=true once Production is live on Play */
-(()=>{const PLAY_LIVE=false;document.querySelectorAll(".store.play-soon").forEach(a=>{if(PLAY_LIVE){a.href=a.dataset.play;a.classList.remove("play-soon");a.removeAttribute("aria-disabled");const sm=a.querySelector("small");if(sm){sm.dataset.i="store.gp";sm.textContent="GET IT ON"}}else a.addEventListener("click",e=>e.preventDefault())})})();
+(()=>{const PLAY_LIVE=true;document.querySelectorAll(".store.play-soon").forEach(a=>{if(PLAY_LIVE){a.href=a.dataset.play;a.classList.remove("play-soon");a.removeAttribute("aria-disabled");const sm=a.querySelector("small");if(sm){sm.dataset.i="store.gp";sm.textContent="GET IT ON"}}else a.addEventListener("click",e=>e.preventDefault())})})();
 </script>
 </body></html>
