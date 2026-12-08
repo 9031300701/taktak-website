@@ -597,3 +597,4 @@ html[data-lang="en"] .hero h1{font-family:"Baloo 2","Poppins",sans-serif}
 nav .links a,nav .links .btn,.lang-toggle{white-space:nowrap}
 @media(max-width:1180px){nav .links a.on{display:none}nav .links a{padding:7px 10px}}
 @media(max-width:1020px){nav .links a[href="about.html"]{display:none}}
+.stores .store{min-width:200px}
