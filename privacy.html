@@ -68,6 +68,7 @@
 <ul>
 <li>We keep your account information while your account is active.</li>
 <li>When you delete your account, we delete or anonymise your personal information within 30 days, except where we must keep some records longer for legal, tax, fraud-prevention or dispute reasons (for example transaction records).</li>
+<li>Face verification data: the selfie is deleted as soon as your account is deleted; the face code is kept for 1 year after deletion only to prevent fraud and duplicate accounts, then deleted (see section 6c).</li>
 <li>Crash and analytics data is kept in aggregated or limited form for as long as it is useful to improve the Service.</li>
 </ul>
 
@@ -91,14 +92,14 @@
 <p>Our website and in-app web pages use a small number of cookies and local storage to keep you signed in, remember settings and measure how pages work. The app uses similar technologies (such as local storage and Firebase Analytics) for the same purposes. We do not use them to sell your information or to show third-party ads. You can clear or block cookies in your browser settings, but some features may stop working.</p>
 
 <h2>6c. Face verification data</h2>
-<!-- FACE_VERIFY_PRIVACY_V1 draft (Designer, 9 Dec) — Console reviews before build 19 goes live. Replace every TODO before publishing. -->
+<!-- FACE_VERIFY_PRIVACY_V1 (Designer, 9 Dec) — Console reviews before build 19 goes live. -->
 <ul>
 <li><b>Who it is for:</b> face verification is optional. It is only for users who apply to become hosts (female host verification). Other users are never asked for it.</li>
 <li><b>What we collect:</b> when you start face verification, the app takes a selfie and a few short frames of your face with your camera. The liveness check runs on your phone. The selfie and frames are sent to our servers over an encrypted connection; only the selfie and the pass/fail result are stored, and the frames are not kept. Our servers create a face code (a set of numbers that describes the face) from the selfie, used to detect duplicate accounts.</li>
 <li><b>How we use it:</b> only to confirm that you are a real, live person, to complete host verification, and to prevent fraud and duplicate or fake accounts. We do not use face data for advertising, and we do not use it for any other purpose.</li>
-<li><b>Who can see it:</b> only authorised Taktak staff who review verifications. Agencies and other users cannot see your face images. We do <b>not</b> sell face data and do <b>not</b> share it with third parties.</li>
-<li><b>Where it is stored and for how long:</b> the selfie and face code are stored on our secured servers (Google Cloud, India region). <span style="background:#ffe08a;color:#3a1a00">[TODO OWNER DECISION: retention — today the server keeps them with no time limit and does not delete the face code on account deletion. Pick 30 days or account lifetime, the server must enforce it, then write the period here. Do NOT publish before that.]</span>.</li>
-<li><b>Deleting it:</b> you can ask us to delete your face verification data at any time by emailing <a href="mailto:support@taktakchat.com">support@taktakchat.com</a> from your registered account or with your Taktak ID. Deleting your account on the <a href="delete-account.html">account deletion page</a> or in the app also deletes it, as described in section 4. If you delete it, you may need to verify again to stay a host.</li>
+<li><b>Who can see it:</b> only authorised Taktak admin reviewers. Agencies only see whether a host is verified (yes or no); agencies and other users never see your face images. We do <b>not</b> sell face data and do <b>not</b> share it with third parties.</li>
+<li><b>Where it is stored and for how long:</b> the selfie and face code are stored in our own secured database (Google Cloud, Mumbai, India). They are kept while your account exists. When your account is deleted, the selfie is deleted at once; the face code is kept for 1 year only to prevent fraud and duplicate accounts, and is then deleted.</li>
+<li><b>Deleting it:</b> you can ask us to delete your face verification data at any time by emailing <a href="mailto:support@taktakchat.com">support@taktakchat.com</a> from your registered account or with your Taktak ID. Deleting your account on the <a href="delete-account.html">account deletion page</a> or in the app deletes your selfie at once; the face code is deleted after 1 year (see above). If you delete it, you may need to verify again to stay a host.</li>
 </ul>
 
 <h2>6d. Background microphone and music files</h2>
