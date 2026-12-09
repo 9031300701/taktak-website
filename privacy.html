@@ -7,7 +7,7 @@
 <nav><div class="wrap"><div class="bar"><a class="logo" href="index.html"><img class="mark" src="img/owl.png" alt="Taktakchat">Taktak<b>chat</b></a><div class="links"><a class="btn" href="index.html#download">⬇ App</a></div></div></div></nav>
 <div class="doc">
 <h1>Privacy Policy</h1>
-<p>Last updated: 29 November 2026</p>
+<p>Last updated: 9 December 2026</p>
 <p>This Privacy Policy explains how Taktak ("Taktak", "we", "us") collects, uses, shares and protects your information when you use the Taktak mobile app and the website taktakchat.com (together, the "Service"). By using the Service you agree to this policy. If you do not agree, please do not use the Service.</p>
 
 <h2>1. Information we collect</h2>
@@ -16,7 +16,7 @@
 <li><b>Account details:</b> your Google account name, email address and profile picture (if you sign in with Google), or your mobile phone number (if you sign in with a one-time code).</li>
 <li><b>Profile details:</b> nickname, gender, date of birth, profile photos, bio, country and language.</li>
 <li><b>Content you create:</b> chat messages, voice messages, photos, posts (Moments), comments, room names, covers and announcements.</li>
-<li><b>Verification information:</b> where face verification is offered and you choose to use it, we process a live camera capture of your face to confirm you are a real person and to prevent duplicate or fake accounts.</li>
+<li><b>Verification information:</b> where face verification is offered and you choose to use it, we process a live camera capture of your face to confirm you are a real person and to prevent duplicate or fake accounts. See section 6c for details.</li>
 <li><b>Payout information:</b> if you are a host or agency and request a withdrawal, the payment details you provide (for example bank or UPI details) and identity details required to process the payout.</li>
 <li><b>Support and reports:</b> messages you send to customer service and reports you submit, including any screenshots.</li>
 </ul>
@@ -33,6 +33,8 @@
 <table>
 <tr><th>Permission</th><th>Why</th></tr>
 <tr><td>Microphone</td><td>Speaking in voice rooms, voice calls and voice messages</td></tr>
+<tr><td>Microphone in the background</td><td>Keeping room audio running while you are in a voice room and the app is in the background, with a visible notification (see section 6d)</td></tr>
+<tr><td>Music and audio files</td><td>Listing music files on your device so a host can play them in a room. Files are not uploaded (see section 6d)</td></tr>
 <tr><td>Camera</td><td>Taking profile photos and face verification</td></tr>
 <tr><td>Photos / media</td><td>Choosing profile photos and sending pictures in chat or posts</td></tr>
 <tr><td>Approximate location</td><td>Nearby users, distance and local leaderboards</td></tr>
@@ -84,6 +86,24 @@
 
 <h2>6a. Sensitive information</h2>
 <p>We do not ask for information about your religion, health, sexual orientation, ethnicity or political views. If you choose to share such information in your profile, posts or chats, it will be visible to the people you share it with. Please think carefully before sharing it.</p>
+
+<h2>6c. Face verification data</h2>
+<!-- FACE_VERIFY_PRIVACY_V1 draft (Designer, 9 Dec) — Console reviews before build 19 goes live. Replace every TODO before publishing. -->
+<ul>
+<li><b>Who it is for:</b> face verification is optional. It is only for users who apply to become hosts (female host verification). Other users are never asked for it.</li>
+<li><b>What we collect:</b> when you start face verification, the app takes a selfie and a few short video frames of your face with your camera. These images are uploaded to our servers over an encrypted connection. Our servers create a face code (a set of numbers that describes the face) from them.</li>
+<li><b>How we use it:</b> only to confirm that you are a real, live person, to complete host verification, and to prevent fraud and duplicate or fake accounts. We do not use face data for advertising, and we do not use it for any other purpose.</li>
+<li><b>Who can see it:</b> <span style="background:#ffe08a;color:#3a1a00">[TODO: confirm with backend — e.g. only authorised Taktak reviewers]</span>. We do <b>not</b> sell face data and do <b>not</b> share it with third parties.</li>
+<li><b>Where it is stored and for how long:</b> <span style="background:#ffe08a;color:#3a1a00">[TODO: exact facts from backend — where the selfie and frames are stored (provider/region), how long they are kept, and whether and how long the face code is kept]</span>.</li>
+<li><b>Deleting it:</b> you can ask us to delete your face verification data at any time by emailing <a href="mailto:support@taktakchat.com">support@taktakchat.com</a> from your registered account or with your Taktak ID. Deleting your account on the <a href="delete-account.html">account deletion page</a> or in the app also deletes it, as described in section 4. If you delete it, you may need to verify again to stay a host.</li>
+</ul>
+
+<h2>6d. Background microphone and music files</h2>
+<ul>
+<li><b>Background microphone:</b> while you are in a voice room, the app keeps the room audio running if you switch to another app or lock your phone. This runs as a foreground service with a visible notification, so you always know it is on. It stops when you leave the room. Your microphone is only sent to other people while you are on a mic seat.</li>
+<li><b>Voice is not recorded:</b> <span style="background:#ffe08a;color:#3a1a00">[TODO: confirm with backend that room and call audio is streamed live only and never recorded]</span> Voice-room and call audio is streamed live to the people in the room or call. We do not record it, except voice messages you choose to send in chat.</li>
+<li><b>Music files:</b> if you allow access to audio files, the app lists the music files on your device so a host can choose a song to play in a room. The files are played from your device and are not uploaded to our servers.</li>
+</ul>
 
 <h2>6b. Cookies and similar technologies</h2>
 <p>Our website and in-app web pages use a small number of cookies and local storage to keep you signed in, remember settings and measure how pages work. The app uses similar technologies (such as local storage and Firebase Analytics) for the same purposes. We do not use them to sell your information or to show third-party ads. You can clear or block cookies in your browser settings, but some features may stop working.</p>
