@@ -94,17 +94,17 @@
 <!-- FACE_VERIFY_PRIVACY_V1 draft (Designer, 9 Dec) — Console reviews before build 19 goes live. Replace every TODO before publishing. -->
 <ul>
 <li><b>Who it is for:</b> face verification is optional. It is only for users who apply to become hosts (female host verification). Other users are never asked for it.</li>
-<li><b>What we collect:</b> when you start face verification, the app takes a selfie and a few short video frames of your face with your camera. These images are uploaded to our servers over an encrypted connection. Our servers create a face code (a set of numbers that describes the face) from them.</li>
+<li><b>What we collect:</b> when you start face verification, the app takes a selfie and a few short frames of your face with your camera. The liveness check runs on your phone. The selfie and frames are sent to our servers over an encrypted connection; only the selfie and the pass/fail result are stored, and the frames are not kept. Our servers create a face code (a set of numbers that describes the face) from the selfie, used to detect duplicate accounts.</li>
 <li><b>How we use it:</b> only to confirm that you are a real, live person, to complete host verification, and to prevent fraud and duplicate or fake accounts. We do not use face data for advertising, and we do not use it for any other purpose.</li>
-<li><b>Who can see it:</b> <span style="background:#ffe08a;color:#3a1a00">[TODO: confirm with backend — e.g. only authorised Taktak reviewers]</span>. We do <b>not</b> sell face data and do <b>not</b> share it with third parties.</li>
-<li><b>Where it is stored and for how long:</b> <span style="background:#ffe08a;color:#3a1a00">[TODO: exact facts from backend — where the selfie and frames are stored (provider/region), how long they are kept, and whether and how long the face code is kept]</span>.</li>
+<li><b>Who can see it:</b> only authorised Taktak staff who review verifications. Agencies and other users cannot see your face images. We do <b>not</b> sell face data and do <b>not</b> share it with third parties.</li>
+<li><b>Where it is stored and for how long:</b> the selfie and face code are stored on our secured servers (Google Cloud, India region). <span style="background:#ffe08a;color:#3a1a00">[TODO OWNER DECISION: retention — today the server keeps them with no time limit and does not delete the face code on account deletion. Pick 30 days or account lifetime, the server must enforce it, then write the period here. Do NOT publish before that.]</span>.</li>
 <li><b>Deleting it:</b> you can ask us to delete your face verification data at any time by emailing <a href="mailto:support@taktakchat.com">support@taktakchat.com</a> from your registered account or with your Taktak ID. Deleting your account on the <a href="delete-account.html">account deletion page</a> or in the app also deletes it, as described in section 4. If you delete it, you may need to verify again to stay a host.</li>
 </ul>
 
 <h2>6d. Background microphone and music files</h2>
 <ul>
 <li><b>Background microphone:</b> while you are in a voice room, the app keeps the room audio running if you switch to another app or lock your phone. This runs as a foreground service with a visible notification, so you always know it is on. It stops when you leave the room. Your microphone is only sent to other people while you are on a mic seat.</li>
-<li><b>Voice is not recorded:</b> <span style="background:#ffe08a;color:#3a1a00">[TODO: confirm with backend that room and call audio is streamed live only and never recorded]</span> Voice-room and call audio is streamed live to the people in the room or call. We do not record it, except voice messages you choose to send in chat.</li>
+<li><b>Voice is not recorded:</b> Voice-room and call audio is streamed live to the people in the room or call. We do not record it, except voice messages you choose to send in chat.</li>
 <li><b>Music files:</b> if you allow access to audio files, the app lists the music files on your device so a host can choose a song to play in a room. The files are played from your device and are not uploaded to our servers.</li>
 </ul>
 
