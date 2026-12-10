@@ -36,6 +36,10 @@ if (!window._flutter) {
 _flutter.buildConfig = {"engineRevision":"77e2e94772b6eb43759e34ed1ad7da4674e19cab","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
 
 _flutter.loader.load({
+  onEntrypointLoaded: async function (e) {
+    const a = await e.initializeEngine({ hostElement: document.getElementById('tkhost') });
+    await a.runApp();
+  },
   serviceWorkerSettings: {
     serviceWorkerVersion: "1091161581" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
   }
