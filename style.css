@@ -598,3 +598,15 @@ nav .links a,nav .links .btn,.lang-toggle{white-space:nowrap}
 @media(max-width:1180px){nav .links a.on{display:none}nav .links a{padding:7px 10px}}
 @media(max-width:1020px){nav .links a[href="about.html"]{display:none}}
 .stores .store{min-width:200px}
+/* ===== download: Play + Beta APK cards ===== */
+.dl-cards{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:18px;justify-content:center;margin-top:10px}
+.dl-card{position:relative;background:rgba(20,6,43,.45);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px 20px 20px;text-align:center;backdrop-filter:blur(8px)}
+.dl-card h3{font-family:"Baloo 2","Noto Sans Devanagari",sans-serif;font-size:24px;margin:6px 0 4px}
+.dl-card p{font-size:14px;opacity:.82;margin:0 0 16px}
+.dl-card .store{margin:0 auto;justify-content:center}
+.dl-tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 12px;border-radius:20px;background:#ffd84d;color:#14062b}
+.dl-tag.beta{background:#ff5c8a;color:#fff}
+.dl-card.beta{border-color:rgba(255,92,138,.5)}
+.store.apk-beta small{color:#ff5c8a;font-weight:800}
+.dl-meta{display:block;margin-top:10px;font-size:12px;opacity:.6}
+@media(max-width:700px){.dl-cards{grid-template-columns:1fr}}
