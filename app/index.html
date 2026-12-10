@@ -46,7 +46,7 @@
       'white-space:pre-wrap;word-break:break-all;overflow:auto;padding:8px;border-radius:10px;display:none';
     var all = false;
     function render() {
-      var re = /gift|svga|error|exception|❌|⚠️|socket|fail|roomsock/i;
+      var re = /gift|svga|error|exception|❌|⚠️|socket|fail|roomsock|livekit|audio|mic/i;
       var lines = all ? buf : buf.filter(function (l) { return re.test(l); });
       p.innerHTML = '<div style="position:sticky;top:0;background:#222;padding:6px;display:flex;gap:8px;color:#fff;font:13px sans-serif">' +
         '<span id="tkd-f" style="flex:1">' + (all ? 'सारी लाइनें' : 'सिर्फ़ gift/error') + ' (' + lines.length + ') — बदलने के लिए टैप</span>' +
@@ -117,7 +117,7 @@
 
 <script id="tk-updater">
 (function () {
-  var BUILD = '20261210121409';
+  var BUILD = '20261210121939';
   function check() {
     fetch('build.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : null; })
