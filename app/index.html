@@ -69,8 +69,6 @@
   if (document.body) ui(); else document.addEventListener('DOMContentLoaded', ui);
 })();
 </script>
-
-
   <!--
     If you are serving your web app in a path other than the root, change the
     href value below to reflect the base path you are serving from.
@@ -103,7 +101,7 @@
 
   <title>Taktak</title>
   <link rel="manifest" href="manifest.json">
-<style id="tk-safe">html,body{margin:0;height:100%;background:#260548;overflow:hidden}#tkhost{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top,0px)}</style>
+<style id="tk-safe">html,body{margin:0;height:100%;background:#260548;overflow:hidden}#tkhost{position:fixed;left:0;right:0;bottom:0;top:0}</style>
 </head>
 <body>
   <div id="tkhost"></div>
@@ -117,10 +115,9 @@
   -->
   <script src="flutter_bootstrap.js" async></script>
 
-
 <script id="tk-updater">
 (function () {
-  var BUILD = '20261210120034';
+  var BUILD = '20261210120552';
   function check() {
     fetch('build.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : null; })
