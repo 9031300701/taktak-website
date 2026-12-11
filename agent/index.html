@@ -175,7 +175,7 @@
   var err = function (j, fb) { var e = j && (j.error && j.error.message || j.message); return Array.isArray(e) ? e[0] : (e || fb); };
   function call(path, body) {
     return fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {})
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(err(j, 'Something went wrong')); return unwrap(j); }); });
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var x = new Error(err(j, 'Something went wrong')); var eo = (j && j.error && typeof j.error === 'object') ? j.error : {}; x.code = String((j && j.code) || eo.code || ''); x.agency = eo.agencyName || (eo.details && eo.details.agencyName) || (j && j.agencyName) || (j && j.data && j.data.agencyName) || ''; throw x; } return unwrap(j); }); });
   }
   if (ref) call('invite/' + encodeURIComponent(ref)).then(function (d) {
     var n = d.agencyName || '';
@@ -184,6 +184,15 @@
     $('inv').classList.add('on');
   }).catch(function () {});
 
+  /* AGENCY_MEMBER_BLOCK_V1: a host under an agency cannot register a new agency */
+  function memberBlocked(e) {
+    if (!e || String(e.code || e.message || '').indexOf('AGENCY_MEMBER_CANNOT_CREATE') < 0) return false;
+    var nm = String(e.agency || '').replace(/[<>&"]/g, '');
+    msg('You are a host under agency ' + (nm || 'an agency') + '. Leave that agency first to register as an agency.');
+    ['get', 'sub', 'code', 'name', 'wa'].forEach(function (k) { var el = $(k); if (el) el.disabled = true; });
+    if (timer) clearInterval(timer);
+    return true;
+  }
   var timer = null;
   $('get').onclick = function () {
     var id = $('tid').value.trim();
@@ -193,7 +202,7 @@
       msg('Code sent — check Messages → Taktak in the app', true);
       var s = 60; b.textContent = s + 's';
       timer = setInterval(function () { s--; b.textContent = s > 0 ? s + 's' : 'Get code'; if (s <= 0) { clearInterval(timer); b.disabled = false; } }, 1000);
-    }).catch(function (e) { msg(e.message); b.disabled = false; });
+    }).catch(function (e) { if (memberBlocked(e)) return; msg(e.message); b.disabled = false; });
   };
 
   $('f').onsubmit = function (e) {
@@ -203,7 +212,7 @@
     var b = $('sub'); b.disabled = true; msg('');
     call('submit', body).then(function (d) {
       $('card').innerHTML = '<div class="done"><img src="/img/owl.png" alt=""><h2>Agency created</h2><p>"' + String(d.agencyName || '').replace(/[<>&"]/g, '') + '" is ready.<br>Open the Taktak app → Me → My Agency.</p></div>';
-    }).catch(function (e) { msg(e.message); b.disabled = false; });
+    }).catch(function (e) { if (memberBlocked(e)) return; msg(e.message); b.disabled = false; });
   };
 })();
 </script>
