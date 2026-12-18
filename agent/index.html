@@ -129,7 +129,7 @@
       <label>Agency name<i>*</i></label>
       <div class="in"><input id="name" placeholder="e.g. Star Team" maxlength="30"></div>
       <label>WhatsApp number<i>*</i></label>
-      <div class="in"><span class="cc">+91</span><input id="wa" inputmode="tel" placeholder="10-digit number" maxlength="15"></div>
+      <div class="in"><select id="cc" class="cc"><option value="91">+91 India</option><option value="92">+92 Pakistan</option><option value="880">+880 Bangladesh</option><option value="977">+977 Nepal</option><option value="94">+94 Sri Lanka</option><option value="971">+971 UAE</option><option value="966">+966 Saudi</option><option value="974">+974 Qatar</option><option value="965">+965 Kuwait</option><option value="968">+968 Oman</option><option value="973">+973 Bahrain</option><option value="1">+1 USA/Canada</option><option value="44">+44 UK</option></select><input id="wa" inputmode="tel" placeholder="Phone number" maxlength="15"></div>
       <label>Verification code<i>*</i></label>
       <div class="in"><input id="code" inputmode="numeric" placeholder="6-digit code" maxlength="6"><button type="button" class="get" id="get">Get code</button></div>
       <p class="note">The code is sent to your Taktak app inbox.</p>
@@ -189,7 +189,7 @@
     if (!e || String(e.code || e.message || '').indexOf('AGENCY_MEMBER_CANNOT_CREATE') < 0) return false;
     var nm = String(e.agency || '').replace(/[<>&"]/g, '');
     msg('You are a host under agency ' + (nm || 'an agency') + '. Leave that agency first to register as an agency.');
-    ['get', 'sub', 'code', 'name', 'wa'].forEach(function (k) { var el = $(k); if (el) el.disabled = true; });
+    ['get', 'sub', 'code', 'name', 'wa', 'cc'].forEach(function (k) { var el = $(k); if (el) el.disabled = true; });
     if (timer) clearInterval(timer);
     return true;
   }
@@ -207,7 +207,7 @@
 
   $('f').onsubmit = function (e) {
     e.preventDefault();
-    var body = { taktakId: $('tid').value.trim(), name: $('name').value.trim(), whatsapp: '+91' + $('wa').value.replace(/\D/g, ''), code: $('code').value.trim(), ref: ref };
+    var body = { taktakId: $('tid').value.trim(), name: $('name').value.trim(), whatsapp: '+' + $('cc').value + $('wa').value.replace(/\D/g, ''), code: $('code').value.trim(), ref: ref };
     if (!body.taktakId || !body.name || body.whatsapp.length < 11 || body.code.length !== 6) return msg('Please fill every field (code has 6 digits)');
     var b = $('sub'); b.disabled = true; msg('');
     call('submit', body).then(function (d) {
