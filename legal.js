@@ -1,4 +1,4 @@
-// Opened from inside the Taktak app (?app=1): hide the website header so the page
+// Opened from inside the TakTakChat app (?app=1): hide the website header so the page
 // looks like part of the app, and keep ?app=1 on links between policy pages.
 (function () {
   if (!/[?&]app=1/.test(location.search)) return;
