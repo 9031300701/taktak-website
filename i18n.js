@@ -1,8 +1,8 @@
 /* Taktak website translations: en (default), hi, ja */
 (function(){
 const T={
- title:{en:"Taktak Chat – Voice Party Rooms, Make New Friends",hi:"Taktak – वॉइस पार्टी और नए दोस्त",ja:"Taktak – ボイスパーティーで新しい友だち"},
- desc:{en:"Taktak Chat is a voice party app: join live voice rooms, make new friends, send gifts and earn as a host. Free on Android. Safe 18+ community.",hi:"Taktak – वॉइस पार्टी रूम में नए दोस्त बनाइए, गिफ्ट भेजिए और होस्ट बनकर कमाइए। 18+ सुरक्षित सोशल ऐप।",ja:"Taktak – ボイスパーティールームで新しい友だちを作り、ギフトを贈り、ホストとして稼ごう。安心の18歳以上向けソーシャルアプリ。"},
+ title:{en:"TakTakChat – Voice Party Rooms, Make New Friends",hi:"TakTakChat – वॉइस पार्टी और नए दोस्त",ja:"TakTakChat – ボイスパーティーで新しい友だち"},
+ desc:{en:"TakTakChat is a voice party app: join live voice rooms, make new friends, send gifts and earn as a host. Free on Android. Safe 18+ community.",hi:"TakTakChat – वॉइस पार्टी रूम में नए दोस्त बनाइए, गिफ्ट भेजिए और होस्ट बनकर कमाइए। 18+ सुरक्षित सोशल ऐप।",ja:"TakTakChat – ボイスパーティールームで新しい友だちを作り、ギフトを贈り、ホストとして稼ごう。安心の18歳以上向けソーシャルアプリ。"},
  "nav.home":{en:"Home",hi:"होम",ja:"ホーム"},
  "nav.preview":{en:"Preview",hi:"झलक",ja:"プレビュー"},
  "nav.features":{en:"Features",hi:"फीचर",ja:"機能"},
@@ -31,13 +31,13 @@ const T={
        hi:'वॉइस पार्टी<span>✦</span><em class="jp">パーティー</em><span>✦</span>नए दोस्त<span>✦</span>वीडियो लाइव – जल्द<span>✦</span>गिफ्ट<span>✦</span>गेम<span>✦</span>होस्ट बनो<span>✦</span>',
        ja:'ボイスパーティー<span>✦</span>新しい友だち<span>✦</span>ビデオライブ・近日公開<span>✦</span>ギフト<span>✦</span>ゲーム<span>✦</span>ホスト募集<span>✦</span>'},
  "scr.h":{en:"App Preview",hi:"ऐप की झलक",ja:"アプリのプレビュー"},
- "scr.p":{en:"Swipe left and right to see what's inside Taktak.",hi:"बाएँ-दाएँ खिसकाकर देखिए, Taktak के अंदर क्या-क्या है।",ja:"左右にスワイプして、Taktakの中身をチェック。"},
+ "scr.p":{en:"Swipe left and right to see what's inside TakTakChat.",hi:"बाएँ-दाएँ खिसकाकर देखिए, TakTakChat के अंदर क्या-क्या है।",ja:"左右にスワイプして、TakTakChatの中身をチェック。"},
  "cap.party":{en:"🎉 Party Room",hi:"🎉 पार्टी रूम",ja:"🎉 パーティールーム"},
  "cap.profile":{en:"🪪 Real Profiles",hi:"🪪 असली प्रोफ़ाइल",ja:"🪪 リアルなプロフィール"},
  "cap.live":{en:"💬 24h Live Chat",hi:"💬 24 घंटे लाइव चैट",ja:"💬 24時間ライブチャット"},
  "cap.chat":{en:"✉️ Private Chat",hi:"✉️ प्राइवेट चैट",ja:"✉️ プライベートチャット"},
  "cap.moments":{en:"📸 Share your moments",hi:"📸 अपने पल शेयर करें",ja:"📸 瞬間をシェア"},
- "ft.h":{en:"What's in Taktak?",hi:"Taktak में क्या है?",ja:"Taktakでできること"},
+ "ft.h":{en:"What's in TakTakChat?",hi:"TakTakChat में क्या है?",ja:"TakTakChatでできること"},
  "ft.p":{en:"The most fun ways to talk, listen and meet new people.",hi:"बात करने, सुनने और नए लोगों से जुड़ने के सबसे मज़ेदार तरीके।",ja:"話す・聴く・出会う、いちばん楽しい方法。"},
  "f1.h":{en:"Voice Party Room",hi:"वॉइस पार्टी रूम",ja:"ボイスパーティールーム"},
  "f1.p":{en:"Create your own room or take a seat in someone's room and chat.",hi:"अपना रूम बनाइए या किसी के रूम में सीट लेकर बात कीजिए।",ja:"自分のルームを作るか、誰かのルームで席に座って話そう。"},
@@ -73,7 +73,7 @@ const T={
  "dl.apk.small":{en:"BETA VERSION",hi:"बीटा वर्ज़न",ja:"ベータ版"},
  "dl.apk.btn":{en:"Download APK",hi:"APK डाउनलोड करें",ja:"APKをダウンロード"},
  "dl.h":{en:"Join the party!",hi:"पार्टी में आ जाइए!",ja:"パーティーに参加しよう！"},
- "dl.p":{en:"Download Taktak today – totally free.",hi:"आज ही Taktak डाउनलोड कीजिए, बिल्कुल फ्री।",ja:"今すぐTaktakを無料でダウンロード。"},
+ "dl.p":{en:"Download TakTakChat today – totally free.",hi:"आज ही TakTakChat डाउनलोड कीजिए, बिल्कुल फ्री।",ja:"今すぐTakTakChatを無料でダウンロード。"},
  "fo.terms":{en:"Terms & Conditions",hi:"नियम व शर्तें",ja:"利用規約"},
  "fo.privacy":{en:"Privacy",hi:"प्राइवेसी",ja:"プライバシー"},
  "fo.policies":{en:"Policies ▴",hi:"पॉलिसी ▴",ja:"ポリシー ▴"},
@@ -81,9 +81,9 @@ const T={
  "fo.pp":{en:"Privacy Policy",hi:"प्राइवेसी पॉलिसी",ja:"プライバシーポリシー"},
  "fo.ua":{en:"User Agreement",hi:"यूज़र एग्रीमेंट",ja:"ユーザー規約"},
  "fo.del":{en:"Delete Account",hi:"अकाउंट डिलीट",ja:"アカウント削除"},
- "fo.about":{en:"About Taktak",hi:"Taktak के बारे में",ja:"Taktakについて"},
+ "fo.about":{en:"About TakTakChat",hi:"TakTakChat के बारे में",ja:"TakTakChatについて"},
  "fo.contact":{en:"Contact Us",hi:"संपर्क करें",ja:"お問い合わせ"},
- "fo.copy":{en:'© 2026 Taktak. All rights reserved. <span class="ja">全著作権所有</span> • 18+ users only • support@taktakchat.com',hi:'© 2026 Taktak. सर्वाधिकार सुरक्षित। <span class="ja">全著作権所有</span> • सिर्फ़ 18+ यूज़र्स के लिए • support@taktakchat.com',ja:"© 2026 Taktak. 全著作権所有 • 18歳以上限定 • support@taktakchat.com"}
+ "fo.copy":{en:'© 2026 TakTakChat. All rights reserved. <span class="ja">全著作権所有</span> • 18+ users only • support@taktakchat.com',hi:'© 2026 TakTakChat. सर्वाधिकार सुरक्षित। <span class="ja">全著作権所有</span> • सिर्फ़ 18+ यूज़र्स के लिए • support@taktakchat.com',ja:"© 2026 TakTakChat. 全著作権所有 • 18歳以上限定 • support@taktakchat.com"}
 };
 const LANGS={en:"EN",hi:"हिंदी",ja:"日本語"};
 function pick(){return"en"}
