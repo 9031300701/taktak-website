@@ -41,6 +41,6 @@ _flutter.loader.load({
     await a.runApp();
   },
   serviceWorkerSettings: {
-    serviceWorkerVersion: "176061843" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
+    serviceWorkerVersion: "3692978749" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
   }
 });
