@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script id="tk-gauth">
+(function () {
+  var h = location.hash;
+  if (h.indexOf('id_token=') > -1 && window.opener && window.opener !== window) {
+    try { window.opener.postMessage({ tkGoogle: h }, location.origin); } catch (e) {}
+    try { window.stop(); } catch (e) {}
+    document.documentElement.innerHTML = '<div style="background:#260548;color:#fff;font:18px -apple-system,sans-serif;text-align:center;padding-top:40vh;height:100vh">लॉगिन हो गया ✓ अब Taktak पर वापस जाएँ</div>';
+    setTimeout(function () { window.close(); }, 300);
+  }
+})();
+</script>
+<script id="tk-debug">
+(function () {
+  var q = location.search;
+  try {
+    if (/[?&]debug=1/.test(q)) localStorage.setItem('tkdebug', '1');
+    if (/[?&]debug=0/.test(q)) localStorage.removeItem('tkdebug');
+    if (localStorage.getItem('tkdebug') !== '1') return;
+  } catch (e) { return; }
+  var buf = [], MAX = 400;
+  function push(kind, args) {
+    var s = Array.prototype.map.call(args, function (a) {
+      try { return typeof a === 'string' ? a : (a && a.stack) ? a.stack : JSON.stringify(a); } catch (e) { return String(a); }
+    }).join(' ');
+    s = s.replace(/(eyJ[\w-]{8})[\w.-]+/g, '$1…'); // hide tokens
+    buf.push((kind === 'error' ? '❌ ' : kind === 'warn' ? '⚠️ ' : '') + new Date().toTimeString().slice(0, 8) + ' ' + s);
+    if (buf.length > MAX) buf.shift();
+  }
+  ['log', 'info', 'warn', 'error', 'debug'].forEach(function (k) {
+    var o = console[k];
+    console[k] = function () { push(k, arguments); return o && o.apply(console, arguments); };
+  });
+  window.addEventListener('error', function (e) { push('error', [e.message + ' @' + (e.filename || '') + ':' + (e.lineno || '')]); });
+  window.addEventListener('unhandledrejection', function (e) { push('error', ['unhandled: ' + (e.reason && (e.reason.stack || e.reason))]); });
+  function ui() {
+    var b = document.createElement('div');
+    b.textContent = '🐞';
+    b.style.cssText = 'position:fixed;left:8px;top:45%;z-index:2147483646;width:40px;height:40px;border-radius:20px;background:rgba(0,0,0,.6);' +
+      'color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center';
+    var p = document.createElement('div');
+    p.style.cssText = 'position:fixed;inset:8% 6px 6px 6px;z-index:2147483646;background:rgba(0,0,0,.92);color:#0f0;font:10px/1.35 monospace;' +
+      'white-space:pre-wrap;word-break:break-all;overflow:auto;padding:8px;border-radius:10px;display:none';
+    var all = false;
+    function render() {
+      var re = /gift|svga|error|exception|❌|⚠️|socket|fail|roomsock|livekit|audio|mic/i;
+      var lines = all ? buf : buf.filter(function (l) { return re.test(l); });
+      p.innerHTML = '<div style="position:sticky;top:0;background:#222;padding:6px;display:flex;gap:8px;color:#fff;font:13px sans-serif">' +
+        '<span id="tkd-f" style="flex:1">' + (all ? 'सारी लाइनें' : 'सिर्फ़ gift/error') + ' (' + lines.length + ') — बदलने के लिए टैप</span>' +
+        '<span id="tkd-x">✕ बंद</span></div>';
+      var pre = document.createElement('div');
+      pre.textContent = lines.slice(-200).join('\n');
+      p.appendChild(pre);
+      p.querySelector('#tkd-f').onclick = function () { all = !all; render(); };
+      p.querySelector('#tkd-x').onclick = function () { p.style.display = 'none'; };
+      p.scrollTop = p.scrollHeight;
+    }
+    ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click'].forEach(function (t) {
+      p.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+      b.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+    b.onclick = function () { if (p.style.display === 'none') { render(); p.style.display = 'block'; } else p.style.display = 'none'; };
+    document.body.appendChild(p);
+    document.body.appendChild(b);
+  }
+  if (document.body) ui(); else document.addEventListener('DOMContentLoaded', ui);
+})();
+</script>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/app-test/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+  <meta name="google-signin-client_id" content="821756409503-ldb6nci5cju12er2fu4e57fs2uhf4c51.apps.googleusercontent.com">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Taktak">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Taktak</title>
+  <link rel="manifest" href="manifest.json">
+<style id="tk-safe">html,body{margin:0;height:100%;background:#260548;overflow:hidden}#tkhost{position:fixed;left:0;right:0;bottom:0;top:0}</style>
+</head>
+<body>
+  <div id="tkhost"></div>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+
+<script id="tk-updater">
+(function () {
+  var BUILD = '20261222192051';
+  function check() {
+    fetch('build.txt?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (t) { if (t && t.trim() !== BUILD) show(); })
+      .catch(function () {});
+  }
+  function show() {
+    if (document.getElementById('tk-upd')) return;
+    // Full-screen blocking popup: the app can't be used until "अपडेट करें".
+    var d = document.createElement('div');
+    d.id = 'tk-upd';
+    d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(10,0,25,.72);' +
+      '-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;' +
+      'padding:24px;font-family:-apple-system,system-ui,sans-serif';
+    ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'wheel'].forEach(function (t) {
+      d.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+    d.innerHTML = '<div style="width:100%;max-width:320px;background:linear-gradient(160deg,#3a0a6b,#260548);color:#fff;' +
+      'border-radius:22px;padding:28px 22px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)">' +
+      '<div style="font-size:46px;line-height:1">🎉</div>' +
+      '<div style="font-size:20px;font-weight:800;margin-top:12px">नया अपडेट आया है</div>' +
+      '<div style="font-size:14px;opacity:.8;margin-top:8px;line-height:1.5">ऐप चलाने के लिए अपडेट करें</div>' +
+      '<button style="margin-top:22px;width:100%;background:linear-gradient(90deg,#8a2be2,#c2185b);color:#fff;border:0;' +
+      'border-radius:14px;padding:14px;font:800 17px -apple-system,system-ui,sans-serif">अपडेट करें</button></div>';
+    d.querySelector('button').onclick = update;
+    document.body.appendChild(d);
+  }
+  function update() {
+    this.textContent = '...';
+    var files = ['./', 'index.html', 'flutter_bootstrap.js', 'main.dart.js', 'manifest.json'];
+    Promise.all(files.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); }))
+      .then(function () { location.replace(location.pathname + '?u=' + Date.now() + location.hash); });
+  }
+  setTimeout(check, 5000);
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+})();
+</script>
+</body>
+</html>
