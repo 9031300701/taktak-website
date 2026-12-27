@@ -102,6 +102,7 @@
   <title>Taktak</title>
   <link rel="manifest" href="manifest.json">
 <style id="tk-safe">html,body{margin:0;height:100%;background:#260548;overflow:hidden}#tkhost{position:fixed;left:0;right:0;bottom:0;top:0}</style>
+<style id="tk-start">html,body{background:#6d21b6}#tkhost{background:url(assets/assets/images/brand/splash_logo_768.png) center/60% auto no-repeat,url(assets/assets/images/brand/splash_bg_jungle_1080x2400.png) bottom center/cover no-repeat,linear-gradient(#6d21b6,#7b20b5 14%,#891eb4 28%,#971eb2 40%,#a920ad 52%,#bd27a4 64%,#d12d9b 76%,#e13491 88%,#87266a)}</style>
 </head>
 <body>
   <div id="tkhost"></div>
@@ -117,7 +118,7 @@
 
 <script id="tk-updater">
 (function () {
-  var BUILD = '20261227083204';
+  var BUILD = '20261227085204';
   function check() {
     fetch('build.txt?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : null; })
@@ -156,5 +157,6 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
 })();
 </script>
+<script id="tk-start-end">addEventListener('flutter-first-frame',function(){setTimeout(function(){document.getElementById('tk-start').remove()},4000)});</script>
 </body>
 </html>
