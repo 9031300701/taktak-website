@@ -609,4 +609,5 @@ nav .links a,nav .links .btn,.lang-toggle{white-space:nowrap}
 .dl-card.beta{border-color:rgba(255,92,138,.5)}
 .store.apk-beta small{color:#ff5c8a;font-weight:800}
 .dl-meta{display:block;margin-top:10px;font-size:12px;opacity:.6}
-@media(max-width:700px){.dl-cards{grid-template-columns:1fr}}
+.dl-card.iph:last-child{grid-column:1/-1;justify-self:center;width:100%;max-width:340px}
+@media(max-width:700px){.dl-cards{grid-template-columns:1fr}.dl-card.iph:last-child{max-width:none}}

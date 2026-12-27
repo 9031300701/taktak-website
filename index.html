@@ -16,7 +16,7 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"TakTakChat","alternateName":["Taktak","Taktakchat","TaktakChat","TakTak Chat","Tak Tak Chat","Tak Tak","Taktak Chat App","Taktak app","Tak tak chat app","टकटक","टकटक चैट","टक टक चैट","टक-टक चैट"],"url":"https://taktakchat.com/"},{"@context":"https://schema.org","@type":"Organization","name":"TakTakChat","url":"https://taktakchat.com/","logo":"https://taktakchat.com/icons/icon-512.png","email":"support@taktakchat.com","alternateName":["Taktak","Taktakchat","TaktakChat","TakTak Chat","Tak Tak Chat","Tak Tak","Taktak Chat App","Taktak app","Tak tak chat app","टकटक","टकटक चैट","टक टक चैट","टक-टक चैट"]},{"@context":"https://schema.org","@type":"MobileApplication","name":"TakTakChat","operatingSystem":"ANDROID","applicationCategory":"SocialNetworkingApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"image":"https://taktakchat.com/icons/icon-512.png","url":"https://taktakchat.com/","alternateName":["Taktak","Taktakchat","TaktakChat","TakTak Chat","Tak Tak Chat","Tak Tak","Taktak Chat App","Taktak app","Tak tak chat app","टकटक","टकटक चैट","टक टक चैट","टक-टक चैट"]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Baloo+2:wght@600;700;800&family=Bungee&family=Zen+Maru+Gothic:wght@700;900&family=Yuji+Syuku&family=Noto+Sans+Devanagari:wght@400;600;800;900&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script src="i18n.js?v=20261219190000" defer></script><link rel="stylesheet" href="style.css?v=20261210093147">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script src="i18n.js?v=20261227103000" defer></script><link rel="stylesheet" href="style.css?v=20261227103000">
 </head>
 <body>
 <div class="stripes"></div>
@@ -121,7 +121,7 @@
 </div></div></section>
 
 <section id="download" class="dl"><div class="treeline"></div><div class="wrap">
- <canvas class="sv heart" data-svga="anim/votaky_voice_sweetheart.svga"></canvas><br><span class="sticker">FREE • ANDROID</span>
+ <canvas class="sv heart" data-svga="anim/votaky_voice_sweetheart.svga"></canvas><br><span class="sticker">FREE • ANDROID • iPHONE</span>
  <p class="jp-big" aria-hidden="true">いらっしゃいませ！</p><h2 data-i="dl.h">Join the party!</h2><p><span data-i="dl.p">Download TakTakChat today – totally free.</span><br><span class="ja">今すぐ無料でダウンロード</span></p>
  <div class="dl-cards">
   <div class="dl-card">
@@ -136,6 +136,12 @@
    <p data-i="dl.apk.p">Try new features early. Android only, direct download.</p>
    <a class="store alt apk-beta" href="https://github.com/9031300701/taktak-download/releases/download/website-apk/taktak.apk" rel="noopener" download><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4-4 1.4 1.4L12 17l-5.4-5.4L8 10.2l4 4V3h0zM4 19h16v2H4z"/></svg><span><small data-i="dl.apk.small">BETA VERSION</small><b data-i="dl.apk.btn">Download APK</b></span></a>
    <small class="dl-meta">v1.2.1 · 149 MB · Android 64-bit</small>
+  </div>
+  <div class="dl-card iph">
+   <span class="dl-tag">iPhone</span>
+   <h3 data-i="dl.ios.h">For iPhone</h3>
+   <p data-i="dl.ios.p">Opens in Safari. To keep it on your phone: tap Share, then “Add to Home Screen”.</p>
+   <a class="store" href="/app/"><svg viewBox="0 0 24 24"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 4v13h10V5zm5 14.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><span><small data-i="dl.ios.small">OPEN ON</small><b>iPhone</b></span></a>
   </div>
  </div>
 </div></section>
@@ -208,6 +214,7 @@ document.querySelectorAll(".fx-card,.reel figure,.btn,.store").forEach(el=>{
 </script>
 <script>
 /* Google Play: set PLAY_LIVE=true once Production is live on Play */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){const c=document.querySelector(".dl-card.iph");if(c)c.parentNode.prepend(c)}
 (()=>{const PLAY_LIVE=true;document.querySelectorAll(".store.play-soon").forEach(a=>{if(PLAY_LIVE){a.href=a.dataset.play;a.classList.remove("play-soon");a.removeAttribute("aria-disabled");const sm=a.querySelector("small");if(sm){sm.dataset.i="store.gp";sm.textContent="GET IT ON"}}else a.addEventListener("click",e=>e.preventDefault())})})();
 </script>
 </body></html>
