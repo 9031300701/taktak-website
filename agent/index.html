@@ -193,15 +193,35 @@
     if (timer) clearInterval(timer);
     return true;
   }
-  var timer = null;
+  /* AGENT_KEEP_V1: going to Messages for the code closes this page inside the app; what was typed stays on this phone (one day) and comes back */
+  var timer = null, KEEP = 'ttAgentForm', sentAt = 0, F = ['tid', 'name', 'wa', 'cc'];
+  function save() { var o = { at: Date.now(), sent: sentAt }; F.forEach(function (k) { o[k] = $(k).value; }); try { localStorage.setItem(KEEP, JSON.stringify(o)); } catch (e) {} }
+  function forget() { try { localStorage.removeItem(KEEP); } catch (e) {} }
+  function count() {
+    var b = $('get'); if (timer) clearInterval(timer); b.disabled = true;
+    var tick = function () { var s = Math.ceil((sentAt + 60000 - Date.now()) / 1000); if (s > 0) { b.textContent = s + 's'; return; } clearInterval(timer); b.textContent = 'Get code'; b.disabled = false; };
+    timer = setInterval(tick, 1000); tick();
+  }
+  function tellApp() { try { if (window.TTAgent) window.TTAgent.postMessage(JSON.stringify({ need: 'code', id: $('tid').value.trim(), since: sentAt })); } catch (e) {} }
+  F.forEach(function (k) { $(k).addEventListener('input', save); $(k).addEventListener('change', save); });
+  (function () {
+    var o = null; try { o = JSON.parse(localStorage.getItem(KEEP) || 'null'); } catch (e) {}
+    if (!o || Date.now() - o.at > 864e5) return forget();
+    F.forEach(function (k) { if (o[k]) $(k).value = o[k]; });
+    if (o.sent && Date.now() - o.sent < 6e5) { sentAt = o.sent; count(); msg('Code sent. Enter the 6 digits from Messages → TakTakChat', true); $('code').focus(); setTimeout(tellApp, 600); }
+  })();
+  /* for the TakTakChat app, which knows who is signed in: fills the ID, and the code when it arrives */
+  window.ttAgent = {
+    id: function (v) { v = String(v || ''); if (/^\d{3,12}$/.test(v) && $('tid') && !$('tid').value) { $('tid').value = v; save(); } },
+    code: function (v) { v = String(v || ''); if (/^\d{6}$/.test(v) && $('code') && !$('code').value) { $('code').value = v; msg('Code filled in', true); } }
+  };
   $('get').onclick = function () {
     var id = $('tid').value.trim();
     if (!id) return msg('Enter your TakTakChat ID first');
     var b = $('get'); b.disabled = true; msg('');
     call('code', { taktakId: id }).then(function () {
       msg('Code sent — check Messages → TakTakChat in the app', true);
-      var s = 60; b.textContent = s + 's';
-      timer = setInterval(function () { s--; b.textContent = s > 0 ? s + 's' : 'Get code'; if (s <= 0) { clearInterval(timer); b.disabled = false; } }, 1000);
+      $('code').value = ''; sentAt = Date.now(); save(); count(); tellApp();
     }).catch(function (e) { if (memberBlocked(e)) return; msg(e.message); b.disabled = false; });
   };
 
@@ -211,6 +231,7 @@
     if (!body.taktakId || !body.name || body.whatsapp.length < 11 || body.code.length !== 6) return msg('Please fill every field (code has 6 digits)');
     var b = $('sub'); b.disabled = true; msg('');
     call('submit', body).then(function (d) {
+      forget(); if (timer) clearInterval(timer);
       $('card').innerHTML = '<div class="done"><img src="/img/owl.png" alt=""><h2>Agency created</h2><p>"' + String(d.agencyName || '').replace(/[<>&"]/g, '') + '" is ready.<br>Open the TakTakChat app → Me → My Agency.</p></div>';
     }).catch(function (e) { if (memberBlocked(e)) return; msg(e.message); b.disabled = false; });
   };
