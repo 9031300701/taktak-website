@@ -54,6 +54,11 @@
   .in .cc{max-width:128px;text-overflow:ellipsis;padding:0 10px 0 14px;font-weight:700;font-size:14px;border-right:1.5px solid var(--line);height:60%;display:flex;align-items:center}
   .get{border:0;margin:5px;height:36px;padding:0 16px;border-radius:9px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer;background:linear-gradient(90deg,#ffd84d,#ffb03d)}
   .get:disabled{opacity:.5}
+  .wok{flex:1;padding:0 14px;font-weight:700;font-size:15px;color:#0a7a43}
+  .wbox{margin-top:8px;border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--m);word-break:break-word}
+  .wbox b{display:block;color:var(--ink);margin:4px 0 8px}
+  .wbox .get{margin:0 6px 0 0}
+  [hidden]{display:none!important}
   .note{font-size:12px;color:var(--m);margin-top:8px}
   .submit{display:block;width:100%;margin-top:22px;height:52px;border:0;border-radius:40px;font:inherit;font-size:16px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(90deg,#ff3d9a,#9b3cf0 60%,#4f46e5);box-shadow:0 10px 22px rgba(155,60,240,.4)}
   .submit:active{transform:translateY(1px)}
@@ -129,7 +134,9 @@
       <label>Agency name<i>*</i></label>
       <div class="in"><input id="name" placeholder="e.g. Star Team" maxlength="30"></div>
       <label>WhatsApp number<i>*</i></label>
-      <div class="in"><select id="cc" class="cc"><option value="91">+91 India</option><option value="92">+92 Pakistan</option><option value="880">+880 Bangladesh</option><option value="977">+977 Nepal</option><option value="94">+94 Sri Lanka</option><option value="971">+971 UAE</option><option value="966">+966 Saudi</option><option value="974">+974 Qatar</option><option value="965">+965 Kuwait</option><option value="968">+968 Oman</option><option value="973">+973 Bahrain</option><option value="1">+1 USA/Canada</option><option value="44">+44 UK</option><option value="63">+63 Philippines</option><option value="62">+62 Indonesia</option><option value="20">+20 Egypt</option><option value="84">+84 Vietnam</option><option value="60">+60 Malaysia</option><option value="55">+55 Brazil</option><option value="212">+212 Morocco</option><option value="86">+86 China</option><option value="852">+852 Hong Kong</option><option value="93">+93 Afghanistan</option><option value="355">+355 Albania</option><option value="213">+213 Algeria</option><option value="376">+376 Andorra</option><option value="244">+244 Angola</option><option value="54">+54 Argentina</option><option value="374">+374 Armenia</option><option value="61">+61 Australia</option><option value="43">+43 Austria</option><option value="994">+994 Azerbaijan</option><option value="375">+375 Belarus</option><option value="32">+32 Belgium</option><option value="229">+229 Benin</option><option value="975">+975 Bhutan</option><option value="591">+591 Bolivia</option><option value="387">+387 Bosnia</option><option value="267">+267 Botswana</option><option value="673">+673 Brunei</option><option value="359">+359 Bulgaria</option><option value="226">+226 Burkina Faso</option><option value="257">+257 Burundi</option><option value="855">+855 Cambodia</option><option value="237">+237 Cameroon</option><option value="235">+235 Chad</option><option value="56">+56 Chile</option><option value="57">+57 Colombia</option><option value="243">+243 Congo (DR)</option><option value="242">+242 Congo</option><option value="506">+506 Costa Rica</option><option value="385">+385 Croatia</option><option value="53">+53 Cuba</option><option value="357">+357 Cyprus</option><option value="420">+420 Czechia</option><option value="45">+45 Denmark</option><option value="253">+253 Djibouti</option><option value="593">+593 Ecuador</option><option value="503">+503 El Salvador</option><option value="372">+372 Estonia</option><option value="251">+251 Ethiopia</option><option value="679">+679 Fiji</option><option value="358">+358 Finland</option><option value="33">+33 France</option><option value="241">+241 Gabon</option><option value="220">+220 Gambia</option><option value="995">+995 Georgia</option><option value="49">+49 Germany</option><option value="233">+233 Ghana</option><option value="30">+30 Greece</option><option value="502">+502 Guatemala</option><option value="224">+224 Guinea</option><option value="592">+592 Guyana</option><option value="509">+509 Haiti</option><option value="504">+504 Honduras</option><option value="36">+36 Hungary</option><option value="354">+354 Iceland</option><option value="98">+98 Iran</option><option value="964">+964 Iraq</option><option value="353">+353 Ireland</option><option value="972">+972 Israel</option><option value="39">+39 Italy</option><option value="225">+225 Ivory Coast</option><option value="81">+81 Japan</option><option value="962">+962 Jordan</option><option value="254">+254 Kenya</option><option value="996">+996 Kyrgyzstan</option><option value="856">+856 Laos</option><option value="371">+371 Latvia</option><option value="961">+961 Lebanon</option><option value="231">+231 Liberia</option><option value="218">+218 Libya</option><option value="370">+370 Lithuania</option><option value="352">+352 Luxembourg</option><option value="853">+853 Macau</option><option value="261">+261 Madagascar</option><option value="265">+265 Malawi</option><option value="960">+960 Maldives</option><option value="223">+223 Mali</option><option value="356">+356 Malta</option><option value="222">+222 Mauritania</option><option value="230">+230 Mauritius</option><option value="52">+52 Mexico</option><option value="373">+373 Moldova</option><option value="976">+976 Mongolia</option><option value="382">+382 Montenegro</option><option value="258">+258 Mozambique</option><option value="95">+95 Myanmar</option><option value="264">+264 Namibia</option><option value="31">+31 Netherlands</option><option value="64">+64 New Zealand</option><option value="505">+505 Nicaragua</option><option value="227">+227 Niger</option><option value="234">+234 Nigeria</option><option value="389">+389 North Macedonia</option><option value="47">+47 Norway</option><option value="970">+970 Palestine</option><option value="507">+507 Panama</option><option value="675">+675 Papua New Guinea</option><option value="595">+595 Paraguay</option><option value="51">+51 Peru</option><option value="48">+48 Poland</option><option value="351">+351 Portugal</option><option value="40">+40 Romania</option><option value="7">+7 Russia/Kazakhstan</option><option value="250">+250 Rwanda</option><option value="221">+221 Senegal</option><option value="381">+381 Serbia</option><option value="232">+232 Sierra Leone</option><option value="65">+65 Singapore</option><option value="421">+421 Slovakia</option><option value="386">+386 Slovenia</option><option value="252">+252 Somalia</option><option value="27">+27 South Africa</option><option value="82">+82 South Korea</option><option value="211">+211 South Sudan</option><option value="34">+34 Spain</option><option value="249">+249 Sudan</option><option value="597">+597 Suriname</option><option value="46">+46 Sweden</option><option value="41">+41 Switzerland</option><option value="963">+963 Syria</option><option value="886">+886 Taiwan</option><option value="992">+992 Tajikistan</option><option value="255">+255 Tanzania</option><option value="66">+66 Thailand</option><option value="228">+228 Togo</option><option value="216">+216 Tunisia</option><option value="90">+90 Turkey</option><option value="993">+993 Turkmenistan</option><option value="256">+256 Uganda</option><option value="380">+380 Ukraine</option><option value="598">+598 Uruguay</option><option value="998">+998 Uzbekistan</option><option value="58">+58 Venezuela</option><option value="967">+967 Yemen</option><option value="260">+260 Zambia</option><option value="263">+263 Zimbabwe</option></select><input id="wa" inputmode="tel" placeholder="Phone number" maxlength="15"></div>
+      <div class="in"><select id="cc" class="cc"><option value="91">+91 India</option><option value="92">+92 Pakistan</option><option value="880">+880 Bangladesh</option><option value="977">+977 Nepal</option><option value="94">+94 Sri Lanka</option><option value="971">+971 UAE</option><option value="966">+966 Saudi</option><option value="974">+974 Qatar</option><option value="965">+965 Kuwait</option><option value="968">+968 Oman</option><option value="973">+973 Bahrain</option><option value="1">+1 USA/Canada</option><option value="44">+44 UK</option><option value="63">+63 Philippines</option><option value="62">+62 Indonesia</option><option value="20">+20 Egypt</option><option value="84">+84 Vietnam</option><option value="60">+60 Malaysia</option><option value="55">+55 Brazil</option><option value="212">+212 Morocco</option><option value="86">+86 China</option><option value="852">+852 Hong Kong</option><option value="93">+93 Afghanistan</option><option value="355">+355 Albania</option><option value="213">+213 Algeria</option><option value="376">+376 Andorra</option><option value="244">+244 Angola</option><option value="54">+54 Argentina</option><option value="374">+374 Armenia</option><option value="61">+61 Australia</option><option value="43">+43 Austria</option><option value="994">+994 Azerbaijan</option><option value="375">+375 Belarus</option><option value="32">+32 Belgium</option><option value="229">+229 Benin</option><option value="975">+975 Bhutan</option><option value="591">+591 Bolivia</option><option value="387">+387 Bosnia</option><option value="267">+267 Botswana</option><option value="673">+673 Brunei</option><option value="359">+359 Bulgaria</option><option value="226">+226 Burkina Faso</option><option value="257">+257 Burundi</option><option value="855">+855 Cambodia</option><option value="237">+237 Cameroon</option><option value="235">+235 Chad</option><option value="56">+56 Chile</option><option value="57">+57 Colombia</option><option value="243">+243 Congo (DR)</option><option value="242">+242 Congo</option><option value="506">+506 Costa Rica</option><option value="385">+385 Croatia</option><option value="53">+53 Cuba</option><option value="357">+357 Cyprus</option><option value="420">+420 Czechia</option><option value="45">+45 Denmark</option><option value="253">+253 Djibouti</option><option value="593">+593 Ecuador</option><option value="503">+503 El Salvador</option><option value="372">+372 Estonia</option><option value="251">+251 Ethiopia</option><option value="679">+679 Fiji</option><option value="358">+358 Finland</option><option value="33">+33 France</option><option value="241">+241 Gabon</option><option value="220">+220 Gambia</option><option value="995">+995 Georgia</option><option value="49">+49 Germany</option><option value="233">+233 Ghana</option><option value="30">+30 Greece</option><option value="502">+502 Guatemala</option><option value="224">+224 Guinea</option><option value="592">+592 Guyana</option><option value="509">+509 Haiti</option><option value="504">+504 Honduras</option><option value="36">+36 Hungary</option><option value="354">+354 Iceland</option><option value="98">+98 Iran</option><option value="964">+964 Iraq</option><option value="353">+353 Ireland</option><option value="972">+972 Israel</option><option value="39">+39 Italy</option><option value="225">+225 Ivory Coast</option><option value="81">+81 Japan</option><option value="962">+962 Jordan</option><option value="254">+254 Kenya</option><option value="996">+996 Kyrgyzstan</option><option value="856">+856 Laos</option><option value="371">+371 Latvia</option><option value="961">+961 Lebanon</option><option value="231">+231 Liberia</option><option value="218">+218 Libya</option><option value="370">+370 Lithuania</option><option value="352">+352 Luxembourg</option><option value="853">+853 Macau</option><option value="261">+261 Madagascar</option><option value="265">+265 Malawi</option><option value="960">+960 Maldives</option><option value="223">+223 Mali</option><option value="356">+356 Malta</option><option value="222">+222 Mauritania</option><option value="230">+230 Mauritius</option><option value="52">+52 Mexico</option><option value="373">+373 Moldova</option><option value="976">+976 Mongolia</option><option value="382">+382 Montenegro</option><option value="258">+258 Mozambique</option><option value="95">+95 Myanmar</option><option value="264">+264 Namibia</option><option value="31">+31 Netherlands</option><option value="64">+64 New Zealand</option><option value="505">+505 Nicaragua</option><option value="227">+227 Niger</option><option value="234">+234 Nigeria</option><option value="389">+389 North Macedonia</option><option value="47">+47 Norway</option><option value="970">+970 Palestine</option><option value="507">+507 Panama</option><option value="675">+675 Papua New Guinea</option><option value="595">+595 Paraguay</option><option value="51">+51 Peru</option><option value="48">+48 Poland</option><option value="351">+351 Portugal</option><option value="40">+40 Romania</option><option value="7">+7 Russia/Kazakhstan</option><option value="250">+250 Rwanda</option><option value="221">+221 Senegal</option><option value="381">+381 Serbia</option><option value="232">+232 Sierra Leone</option><option value="65">+65 Singapore</option><option value="421">+421 Slovakia</option><option value="386">+386 Slovenia</option><option value="252">+252 Somalia</option><option value="27">+27 South Africa</option><option value="82">+82 South Korea</option><option value="211">+211 South Sudan</option><option value="34">+34 Spain</option><option value="249">+249 Sudan</option><option value="597">+597 Suriname</option><option value="46">+46 Sweden</option><option value="41">+41 Switzerland</option><option value="963">+963 Syria</option><option value="886">+886 Taiwan</option><option value="992">+992 Tajikistan</option><option value="255">+255 Tanzania</option><option value="66">+66 Thailand</option><option value="228">+228 Togo</option><option value="216">+216 Tunisia</option><option value="90">+90 Turkey</option><option value="993">+993 Turkmenistan</option><option value="256">+256 Uganda</option><option value="380">+380 Ukraine</option><option value="598">+598 Uruguay</option><option value="998">+998 Uzbekistan</option><option value="58">+58 Venezuela</option><option value="967">+967 Yemen</option><option value="260">+260 Zambia</option><option value="263">+263 Zimbabwe</option></select><input id="wa" inputmode="tel" placeholder="Phone number" maxlength="15"><span class="wok" id="wok" hidden></span><button type="button" class="get" id="wv" hidden>Verify</button></div>
+      <div class="wbox" id="wbox" hidden>Send this text from your WhatsApp to <span id="wto"></span>:<b id="wtx"></b><button type="button" class="get" id="wop">Open WhatsApp</button><button type="button" class="get" id="wcp">Copy text</button></div>
+      <p class="note" id="wn" hidden></p>
       <label>Verification code<i>*</i></label>
       <div class="in"><input id="code" inputmode="numeric" placeholder="6-digit code" maxlength="6"><button type="button" class="get" id="get">Get code</button></div>
       <p class="note">The code is sent to your TakTakChat app inbox.</p>
@@ -189,13 +196,13 @@
     if (!e || String(e.code || e.message || '').indexOf('AGENCY_MEMBER_CANNOT_CREATE') < 0) return false;
     var nm = String(e.agency || '').replace(/[<>&"]/g, '');
     msg('You are a host under agency ' + (nm || 'an agency') + '. Leave that agency first to register as an agency.');
-    ['get', 'sub', 'code', 'name', 'wa', 'cc'].forEach(function (k) { var el = $(k); if (el) el.disabled = true; });
+    ['get', 'sub', 'code', 'name', 'wa', 'cc', 'wv'].forEach(function (k) { var el = $(k); if (el) el.disabled = true; });
     if (timer) clearInterval(timer);
     return true;
   }
   /* AGENT_KEEP_V1: going to Messages for the code closes this page inside the app; what was typed stays on this phone (one day) and comes back */
-  var timer = null, KEEP = 'ttAgentForm', sentAt = 0, F = ['tid', 'name', 'wa', 'cc'];
-  function save() { var o = { at: Date.now(), sent: sentAt }; F.forEach(function (k) { o[k] = $(k).value; }); try { localStorage.setItem(KEEP, JSON.stringify(o)); } catch (e) {} }
+  var timer = null, KEEP = 'ttAgentForm', sentAt = 0, F = ['tid', 'name', 'wa', 'cc'], W = null;
+  function save() { var o = { at: Date.now(), sent: sentAt, w: W }; F.forEach(function (k) { o[k] = $(k).value; }); try { localStorage.setItem(KEEP, JSON.stringify(o)); } catch (e) {} }
   function forget() { try { localStorage.removeItem(KEEP); } catch (e) {} }
   function count() {
     var b = $('get'); if (timer) clearInterval(timer); b.disabled = true;
@@ -208,12 +215,65 @@
     var o = null; try { o = JSON.parse(localStorage.getItem(KEEP) || 'null'); } catch (e) {}
     if (!o || Date.now() - o.at > 864e5) return forget();
     F.forEach(function (k) { if (o[k]) $(k).value = o[k]; });
+    W = o.w || null;
     if (o.sent && Date.now() - o.sent < 6e5) { sentAt = o.sent; count(); msg('Code sent. Enter the 6 digits from Messages → TakTakChat', true); $('code').focus(); setTimeout(tellApp, 600); }
   })();
+  /* AGENCY_WA_V1: the WhatsApp number is confirmed by sending a ready text from it. W = { id, ticket, text, to, link, state: waiting | ok | hidden | saved, masked }. The server says if this is on */
+  var waOn = false, poll = null, asked = '', WV = /; wv\)/.test(navigator.userAgent);
+  var good = function () { return !!W && (W.state === 'ok' || W.state === 'saved'); };
+  function drawWa() {
+    if (!waOn) return;
+    var g = good(), t = !!W && W.state === 'waiting', h = !!W && W.state === 'hidden';
+    $('cc').hidden = $('wa').hidden = g; $('wok').hidden = !g; $('wok').textContent = g ? W.masked + '  ✓ Verified' : '';
+    $('wv').hidden = h; $('wv').textContent = g ? 'Change' : t ? 'New text' : 'Verify';
+    $('wbox').hidden = !t; if (t) { $('wto').textContent = '+' + W.to; $('wtx').textContent = W.text; $('wop').hidden = WV && !window.TTAgent; }
+    $('wn').hidden = false; $('wn').textContent = g ? 'The hosts of your agency can see this number.' : h ? 'Your WhatsApp hides its number. Please type it.' : t ? (W.err ? 'Please send the whole text without changing it.' : 'Waiting for your WhatsApp message…') : 'Tap Verify and send the ready text from your WhatsApp. A number you verified in TakTakChat comes in by itself after the code.';
+  }
+  function setWa(w) { W = w; save(); drawWa(); if (poll) clearInterval(poll); poll = null; if (W && W.state === 'waiting') poll = setInterval(askWa, 3000); }
+  function askWa() {
+    var w = W; if (!w || w.state !== 'waiting') return;
+    call('wa/state', { ticket: w.ticket }).then(function (d) {
+      if (W !== w) return;
+      if (d.state === 'expired') { setWa(null); msg('The WhatsApp text is too old. Tap Verify again.'); return; }
+      if (d.state === 'waiting') { if (!!d.error !== !!w.err) { w.err = d.error; drawWa(); } return; }
+      w.state = d.state; w.masked = d.masked; setWa(w); msg(d.state === 'ok' ? 'WhatsApp number verified' : '', true);
+    }).catch(function () {});
+  }
+  /* inside the app the page itself cannot leave for WhatsApp: the app opens it (from the version with TTAgent on), before that the text is copied by hand */
+  function openWa(tab) {
+    if (window.TTAgent) { try { window.TTAgent.postMessage(JSON.stringify({ need: 'open', url: W.link })); } catch (e) {} return; }
+    if (WV) return;
+    if (tab) tab.location.href = W.link; else location.href = W.link;
+  }
+  var newTab = function () { return !window.TTAgent && !WV && !/Android|iPhone|iPad/i.test(navigator.userAgent) ? window.open('', '_blank') : null; };
+  $('wv').onclick = function () {
+    if (good()) return setWa(null);
+    var id = $('tid').value.trim(); if (!id) return msg('Enter your TakTakChat ID first');
+    var b = $('wv'), tab = newTab(); b.disabled = true; msg('');
+    call('wa', { taktakId: id }).then(function (d) { b.disabled = false; setWa({ id: id, ticket: d.ticket, text: d.text, to: d.sendTo, link: d.link, state: 'waiting' }); openWa(tab); })
+      .catch(function (e) { b.disabled = false; if (tab) tab.close(); msg(e.message); });
+  };
+  $('wop').onclick = function () { openWa(newTab()); };
+  $('wcp').onclick = function () {
+    var ok = function () { $('wcp').textContent = 'Copied'; setTimeout(function () { $('wcp').textContent = 'Copy text'; }, 1500); };
+    var old = function () { var r = document.createRange(), s = getSelection(); r.selectNodeContents($('wtx')); s.removeAllRanges(); s.addRange(r); if (document.execCommand('copy')) ok(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(W.text).then(ok, old); else old();
+  };
+  $('tid').addEventListener('input', function () { if (W && W.id !== $('tid').value.trim()) setWa(null); });
+  /* the code proves whose ID it is: then the number this ID verified in TakTakChat comes in */
+  function askSaved() {
+    var id = $('tid').value.trim(), c = $('code').value.trim();
+    if (!waOn || good() || !id || c.length !== 6 || asked === id + c) return; asked = id + c;
+    call('check', { taktakId: id, code: c }).then(function (d) { if (d.whatsapp && !good()) setWa({ id: id, state: 'saved', masked: d.whatsapp }); }).catch(function (e) { msg(e.message); });
+  }
+  $('code').addEventListener('input', askSaved);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) askWa(); });
+  call('wa').then(function (d) { waOn = !!(d && d.on); if (waOn) { setWa(W); askWa(); askSaved(); } }).catch(function () {});
+
   /* for the TakTakChat app, which knows who is signed in: fills the ID, and the code when it arrives */
   window.ttAgent = {
     id: function (v) { v = String(v || ''); if (/^\d{3,12}$/.test(v) && $('tid') && !$('tid').value) { $('tid').value = v; save(); } },
-    code: function (v) { v = String(v || ''); if (/^\d{6}$/.test(v) && $('code') && !$('code').value) { $('code').value = v; msg('Code filled in', true); } }
+    code: function (v) { v = String(v || ''); if (/^\d{6}$/.test(v) && $('code') && !$('code').value) { $('code').value = v; msg('Code filled in', true); askSaved(); } }
   };
   $('get').onclick = function () {
     var id = $('tid').value.trim();
@@ -228,12 +288,16 @@
   $('f').onsubmit = function (e) {
     e.preventDefault();
     var body = { taktakId: $('tid').value.trim(), name: $('name').value.trim(), whatsapp: '+' + $('cc').value + ($('cc').value === '225' ? $('wa').value.replace(/\D/g, '') : $('wa').value.replace(/\D/g, '').replace(/^0+/, '')), code: $('code').value.trim(), ref: ref };
-    if (!body.taktakId || !body.name || body.whatsapp.length < 11 || body.code.length !== 6) return msg('Please fill every field (code has 6 digits)');
+    if (waOn) {
+      if (W && W.state === 'saved') body.waSaved = true; else if (W && (W.state === 'ok' || W.state === 'hidden')) body.waTicket = W.ticket; else return msg('Please verify your WhatsApp number');
+      if (good()) body.whatsapp = '';
+    }
+    if (!body.taktakId || !body.name || (!(waOn && good()) && body.whatsapp.length < 11) || body.code.length !== 6) return msg('Please fill every field (code has 6 digits)');
     var b = $('sub'); b.disabled = true; msg('');
     call('submit', body).then(function (d) {
-      forget(); if (timer) clearInterval(timer);
+      if (poll) clearInterval(poll); W = null; forget(); if (timer) clearInterval(timer);
       $('card').innerHTML = '<div class="done"><img src="/img/owl.png" alt=""><h2>Agency created</h2><p>"' + String(d.agencyName || '').replace(/[<>&"]/g, '') + '" is ready.<br>Open the TakTakChat app → Me → My Agency.</p></div>';
-    }).catch(function (e) { if (memberBlocked(e)) return; msg(e.message); b.disabled = false; });
+    }).catch(function (e) { if (memberBlocked(e)) return; if (e.code === 'WA_AGAIN') setWa(null); msg(e.message); b.disabled = false; });
   };
 })();
 </script>
